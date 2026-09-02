@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travio · Payment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <span><i class="fas fa-phone-alt"></i> +95 9 123 4567</span>
+            <div class="socials">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="logo" aria-label="Travio logo">
+                <img src="logo.jpg" alt="" class="brand-logo" />
+                <span class="brand-name">Travio</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="packages.html">Packages</a>
+                <a href="booking.html">Booking</a>
+                <a href="payment.html" class="active">Payment</a>
+                <a href="ticket.html">Ticket</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-actions" id="navActions">
+                <a href="login.html" class="btn btn-outline btn-sm">Log in</a>
+                <a href="booking.html" class="btn btn-primary btn-sm">Book now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Secure Payment</h1>
+            <p>Complete your booking with confidence</p>
+        </div>
+    </section>
+
+    <!-- PAYMENT FORM -->
+    <div class="container">
+        <div class="payment-shell">
+            <div class="payment-method-panel">
+                <div class="panel-topline">
+                    <span class="small-label">Popular in Myanmar</span>
+                    <span class="security-tag">Secure</span>
+                </div>
+                <h2>Choose payment method</h2>
+                <div class="payment-options">
+                    <label class="payment-option active">
+                        <input type="radio" name="paymentMethod" checked />
+                        <span class="payment-brand kpay">
+                            <span class="brand-mark kpay-mark">K</span>
+                            <span class="brand-copy">
+                                <strong>KPay</strong>
+                                <small>Trusted wallet</small>
+                            </span>
+                        </span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" />
+                        <span class="payment-brand aya">
+                            <span class="brand-mark aya-mark">A</span>
+                            <span class="brand-copy">
+                                <strong>AYA Pay</strong>
+                                <small>Fast transfer</small>
+                            </span>
+                        </span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" />
+                        <span class="payment-brand wave">
+                            <span class="brand-mark wave-mark">W</span>
+                            <span class="brand-copy">
+                                <strong>Wave Money</strong>
+                                <small>Popular</small>
+                            </span>
+                        </span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" />
+                        <span class="payment-brand cbpay">
+                            <span class="brand-mark cb-mark">C</span>
+                            <span class="brand-copy">
+                                <strong>CB Pay</strong>
+                                <small>Bank wallet</small>
+                            </span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="payment-grid">
+                <form id="paymentForm" class="contact-form payment-form" method="POST" action="https://formspree.io/f/moeqdbze">
+                    <div class="section-header">
+                        <h3>Payment details</h3>
+                        <span class="badge badge-secure">MMK</span>
+                    </div>
+
+                    <div class="payment-plan-box">
+                        <span class="plan-title">Payment plan</span>
+                        <div class="plan-options">
+                            <label class="plan-option active">
+                                <input type="radio" name="paymentPlan" value="full" checked />
+                                <span>Full payment</span>
+                            </label>
+                            <label class="plan-option">
+                                <input type="radio" name="paymentPlan" value="half" />
+                                <span>Half pay first</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="cardName">Full Name</label>
+                        <input type="text" id="cardName" name="fullName" placeholder="Enter your full name" required />
+                    </div>
+
+                    <div class="field-group">
+                        <label for="cardEmail">Email Address</label>
+                        <input type="email" id="cardEmail" name="email" placeholder="you@example.com" required />
+                    </div>
+
+                    <div class="field-group">
+                        <label for="cardNumber">Phone Number</label>
+                        <div class="phone-input-wrap">
+                            <input type="text" id="cardNumber" name="phone" placeholder="09 123 456 789" required maxlength="19" />
+                            <button type="button" id="sendOtpBtn" class="btn btn-outline btn-otp">Send OTP</button>
+                        </div>
+                    </div>
+
+                    <div class="otp-status" id="otpStatus">OTP not sent yet.</div>
+
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label for="expiry">Amount to pay now (MMK)</label>
+                            <input type="text" id="expiry" name="amount" placeholder="250000" required />
+                        </div>
+                        <div class="field-group">
+                            <label for="cvc">OTP Code</label>
+                            <input type="text" id="cvc" name="otp" placeholder="123456" required maxlength="6" />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary payment-btn">Pay now</button>
+                </form>
+
+                <div id="paymentSuccessCard" class="payment-success hidden" aria-live="polite">
+                    <div class="success-icon">✓</div>
+                    <h3>Payment Successful</h3>
+                    <p>Your payment has been processed successfully.</p>
+                    <div class="transaction-box">
+                        <span>Transaction ID</span>
+                        <strong id="transactionIdValue">TRX-000000</strong>
+                    </div>
+                    <div class="success-actions">
+                        <button type="button" id="viewTicketBtn" class="btn btn-primary">View Ticket</button>
+                        <button type="button" id="generateTicketBtn" class="btn btn-outline">Generate Ticket</button>
+                    </div>
+                </div>
+
+                <div class="payment-summary">
+                    <div class="booking-summary">
+                        <h3>Your booking</h3>
+                        <div class="item"><span>Destination</span><span>Loading...</span></div>
+                        <div class="item"><span>Check-in</span><span>Loading...</span></div>
+                        <div class="item"><span>Check-out</span><span>Loading...</span></div>
+                        <div class="item"><span>Travelers</span><span>Loading...</span></div>
+                        <div class="item"><span>Reference</span><span>Loading...</span></div>
+                        <div class="item"><span>Due now</span><span>Loading...</span></div>
+                        <div class="item"><span>Remaining</span><span>Loading...</span></div>
+                        <div class="total"><span>Total</span><span>Loading...</span></div>
+                    </div>
+                    <button id="retryBooking" class="btn btn-outline" style="width:100%; margin-top:1rem;">
+                        Edit booking
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="col">
+                <h4><i class="fas fa-compass"></i> Travio</h4>
+                <p>Explore Myanmar with authenticity and care.</p>
+            </div>
+            <div class="col">
+                <h4>Quick links</h4>
+                <a href="destinations.html">Destinations</a>
+                <a href="packages.html">Packages</a>
+                <a href="booking.html">Booking</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="col">
+                <h4>Contact</h4>
+                <a href="#"><i class="fas fa-envelope"></i> TRAVIO@gmail.com</a>
+                <a href="#"><i class="fas fa-phone"></i> +95 9 123 4567</a>
+                <a href="#"><i class="fas fa-map-marker-alt"></i> Yangon, Myanmar</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toastContainer"></div>
+
+    <!-- SCRIPTS -->
+    <script src="js/main.js"></script>
+    <script src="js/payment.js"></script>
+</body>
+</html>

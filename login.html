@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travio · Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <span><i class="fas fa-phone-alt"></i> +95 9 123 4567</span>
+            <div class="socials">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="logo" aria-label="Travio logo">
+                <img src="logo.jpg" alt="" class="brand-logo" />
+                <span class="brand-name">Travio</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="packages.html">Packages</a>
+                <a href="booking.html">Booking</a>
+                <a href="payment.html">Payment</a>
+                <a href="ticket.html">Ticket</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="nav-actions" id="navActions">
+                <a href="login.html" class="btn btn-outline btn-sm">Log in</a>
+                <a href="booking.html" class="btn btn-primary btn-sm">Book now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Welcome back</h1>
+            <p>Log in to your Travio account</p>
+        </div>
+    </section>
+
+    <!-- LOGIN FORM -->
+    <div class="auth-form">
+        <div id="loginContainer">
+            <h2>Log in</h2>
+            <p class="sub">Access your bookings and profile</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="you@example.com" required />
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required minlength="4" />
+                </div>
+                <button type="submit" class="btn btn-primary">Log in</button>
+                <p class="toggle-link">
+                    Don't have an account? <a id="showRegister">Register</a>
+                </p>
+            </form>
+        </div>
+
+        <div id="registerContainer" style="display:none;">
+            <h2>Create account</h2>
+            <p class="sub">Join Travio and start exploring</p>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Full name</label>
+                    <input type="text" id="registerName" placeholder="Aung Kyaw" required />
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" placeholder="you@example.com" required />
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" placeholder="••••••••" required minlength="4" />
+                </div>
+                <button type="submit" class="btn btn-primary">Register</button>
+                <p class="toggle-link">
+                    Already have an account? <a id="showLogin">Log in</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="col">
+                <h4><i class="fas fa-compass"></i> Travio</h4>
+                <p>Explore Myanmar with authenticity and care.</p>
+            </div>
+            <div class="col">
+                <h4>Quick links</h4>
+                <a href="index.html">Home</a>
+                <a href="packages.html">Packages</a>
+                <a href="booking.html">Booking</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="col">
+                <h4>Contact</h4>
+                <a href="#"><i class="fas fa-envelope"></i> TRAVIO@gmail.com</a>
+                <a href="#"><i class="fas fa-phone"></i> +95 9 123 4567</a>
+                <a href="#"><i class="fas fa-map-marker-alt"></i> Yangon, Myanmar</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toastContainer"></div>
+
+    <!-- SCRIPTS -->
+    <script src="js/main.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>
