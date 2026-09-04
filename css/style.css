@@ -1,8 +1,4 @@
-/* ============================================================
-   Travio - Complete Styles
-   ============================================================ */
-
-/* ----- RESET & BASE ----- */
+/* Base Styles */
 * {
     margin: 0;
     padding: 0;
@@ -29,7 +25,7 @@ ul {
     padding: 0 24px;
 }
 
-/* ----- BUTTONS ----- */
+/* Buttons */
 .btn {
     display: inline-block;
     padding: 0.75rem 2rem;
@@ -73,7 +69,7 @@ ul {
     background: #15803d;
 }
 
-/* ----- TOP BAR ----- */
+/* Top Bar */
 .top-bar {
     background: #0f172a;
     color: #e2e8f0;
@@ -95,7 +91,7 @@ ul {
     color: white;
 }
 
-/* ----- HEADER ----- */
+/* Navbar */
 .header {
     background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(12px);
@@ -183,7 +179,7 @@ ul {
     color: #1e3a5f;
 }
 
-/* ----- PAGE HERO ----- */
+/* Page Hero */
 .page-hero {
     background: linear-gradient(145deg, #f1f5f9 0%, #e9edf2 100%);
     padding: 3.5rem 0 3rem;
@@ -203,7 +199,7 @@ ul {
     font-size: 1.1rem;
 }
 
-/* ----- FOOTER ----- */
+/* Footer */
 .footer {
     background: #0f172a;
     color: #94a3b8;
@@ -238,7 +234,7 @@ ul {
     width: 1.5rem;
 }
 
-/* ----- HOME PAGE ----- */
+/* Hero Section */
 .hero-section {
     padding: 4rem 0;
     background: linear-gradient(135deg, #eef2f6 0%, #ffffff 100%);
@@ -328,7 +324,7 @@ ul {
     border-color: #1e3a5f;
 }
 
-/* Category Grid */
+/* Category Section */
 .category-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -358,7 +354,7 @@ ul {
     font-weight: 700;
 }
 
-/* Package Grid */
+/* Package Section */
 .package-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -562,7 +558,7 @@ ul {
     }
 }
 
-/* ----- DESTINATIONS PAGE ----- */
+/* Destination Section */
 .destinations-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -600,7 +596,7 @@ ul {
     margin: 0.3rem 0;
 }
 
-/* Filters */
+/* Package Filters */
 .filters {
     display: flex;
     gap: 0.6rem;
@@ -624,7 +620,7 @@ ul {
     border-color: #1e3a5f;
 }
 
-/* ----- ABOUT PAGE ----- */
+/* About Section */
 .about-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -659,7 +655,7 @@ ul {
     display: block;
 }
 
-/* ----- CONTACT PAGE ----- */
+/* Contact Section */
 .contact-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -699,7 +695,7 @@ ul {
     border-color: #1e3a5f;
 }
 
-/* ----- PAYMENT PAGE ----- */
+/* Payment Section */
 body {
     background: linear-gradient(180deg, #eef4fb 0%, #f8fafc 100%);
 }
@@ -1264,7 +1260,7 @@ body {
     }
 }
 
-/* ----- TICKET PAGE ----- */
+/* Ticket Section */
 .ticket-container {
     max-width: 800px;
     margin: 3rem auto;
@@ -1321,7 +1317,7 @@ body {
     color: #166534;
 }
 
-/* ----- LOGIN / BOOKING FORMS ----- */
+/* Login and Booking Forms */
 .auth-form {
     max-width: 440px;
     margin: 3rem auto;
@@ -1378,7 +1374,7 @@ body {
     cursor: pointer;
 }
 
-/* ----- TOAST ----- */
+/* Toast Notifications */
 #toastContainer {
     position: fixed;
     bottom: 2rem;
@@ -1412,7 +1408,7 @@ body {
     background: #d97706;
 }
 
-/* ----- BADGE ----- */
+/* Badges */
 .badge {
     display: inline-block;
     padding: 0.2rem 0.9rem;
@@ -1425,7 +1421,7 @@ body {
     color: #1e293b;
 }
 
-/* ----- RESPONSIVE ----- */
+/* Responsive Layout */
 @media (max-width: 992px) {
     .about-grid,
     .contact-grid,

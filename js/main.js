@@ -1,8 +1,5 @@
-// ============================================================
-// Travio - Main JavaScript (Shared)
-// ============================================================
 
-// ----- TOAST SYSTEM -----
+// Shared notification helper used by every page.
 function showToast(message, type = 'info') {
     const container = document.getElementById('toastContainer');
     if (!container) return;
@@ -27,7 +24,7 @@ function showToast(message, type = 'info') {
     }, 3000);
 }
 
-// ----- AUTH SYSTEM -----
+// Authentication state is stored locally for this client-side demo.
 const USERS_KEY = 'Travio_users';
 const SESSION_KEY = 'Travio_session';
 
@@ -64,7 +61,6 @@ function getCurrentUser() {
     return users[session.email] || null;
 }
 
-// ----- NAVBAR UPDATE -----
 function updateNavbar() {
     const navActions = document.getElementById('navActions');
     if (!navActions) return;
@@ -100,7 +96,7 @@ function updateNavbar() {
     }
 }
 
-// ----- PACKAGE DATA -----
+// Shared package data used by the home and packages pages.
 const packages = [
     { id: 1, name: 'Yangon City', location: 'Yangon, Myanmar', price: 400000, image: 'https://images.unsplash.com/photo-1528305741302-839a4d76c780?q=80&w=1331&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', category: 'cultural' },
     { id: 2, name: 'Golden Rock', location: 'Mon, Myanmar', price: 450000, image: 'https://cdn.pandaw.com//images/riverstops/golden-rock.jpg', category: 'adventure' },
@@ -112,7 +108,7 @@ const packages = [
     { id: 8, name: 'Mount Popa', location: 'Bagan, Myanmar', price: 270000, image: 'https://www.atlasandboots.com/wp-content/uploads/2017/05/Mount-Popa-Taung-Kalat-1.jpg', category: 'adventure' },
 ];
 
-// ----- CATEGORY COUNTS -----
+// Keep category totals in sync with the package data above.
 function updateCategoryCounts() {
     const cards = document.querySelectorAll('.category-card');
     if (!cards.length) return;
@@ -132,7 +128,7 @@ function updateCategoryCounts() {
     });
 }
 
-// ----- RENDER PACKAGES -----
+// Render cards into whichever package grid is present on the current page.
 function renderPackages(containerId = 'packageGrid', filter = 'all') {
     const grid = document.getElementById(containerId);
     if (!grid) return;
@@ -165,7 +161,6 @@ function renderPackages(containerId = 'packageGrid', filter = 'all') {
     `).join('');
 }
 
-// ----- CATEGORY FILTERS -----
 function setupCategoryFilters() {
     document.querySelectorAll('.category-card').forEach(card => {
         card.addEventListener('click', function() {
@@ -179,7 +174,6 @@ function setupCategoryFilters() {
     });
 }
 
-// ----- SEARCH WIDGET -----
 function setupSearchWidget() {
     const form = document.getElementById('searchForm');
     if (!form) return;
@@ -193,7 +187,7 @@ function setupSearchWidget() {
     });
 }
 
-// ----- INITIALIZE -----
+// Initialize only the features available on the current page.
 document.addEventListener('DOMContentLoaded', function() {
     updateNavbar();
     updateCategoryCounts();
@@ -211,7 +205,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-// ----- EXPOSE GLOBALLY -----
 window.Travio = {
     showToast,
     isLoggedIn,

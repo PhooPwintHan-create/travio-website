@@ -1,6 +1,3 @@
-// ============================================================
-// Travio - Contact Page JavaScript
-// ============================================================
 
 const FORMSPREE_CONTACT_ENDPOINT = 'https://formspree.io/f/moeqdbze';
 

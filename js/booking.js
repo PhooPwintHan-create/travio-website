@@ -1,12 +1,11 @@
-// ============================================================
-// Travio - Booking Page JavaScript
-// ============================================================
 
+// Booking dates and form submission are initialized when the page is ready.
 document.addEventListener('DOMContentLoaded', function() {
     const checkinInput = document.getElementById('checkin');
     const checkoutInput = document.getElementById('checkout');
     const destinationInput = document.getElementById('destination');
 
+    // Used to calculate checkout dates for each destination package.
     const packageDurationMap = {
         'Bagan & Inle': 5,
         'Yangon City': 5,
@@ -32,6 +31,7 @@ document.addEventListener('DOMContentLoaded', function() {
         return packageDurationMap[destination] || 3;
     }
 
+    // Checkout is derived from the selected destination and arrival date.
     function syncCheckoutDate() {
         if (!checkinInput || !checkoutInput) return;
 
@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', function() {
     destinationInput?.addEventListener('change', syncCheckoutDate);
     checkinInput?.addEventListener('change', syncCheckoutDate);
 
-    // Pre-fill from URL params
+    // Pre-fill the form when a package card or search widget links here.
     const params = new URLSearchParams(window.location.search);
     const packageId = params.get('package');
     const location = params.get('location');
@@ -107,7 +107,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // Booking Form
     const bookingForm = document.getElementById('bookingForm');
     if (bookingForm) {
         bookingForm.addEventListener('submit', function(e) {
@@ -135,7 +134,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
 
-            // Calculate total
             const prices = {
                 'Bagan & Inle': 1100000,
                 'Yangon City': 400000,
@@ -151,7 +149,6 @@ document.addEventListener('DOMContentLoaded', function() {
             const basePrice = prices[destination] || 890;
             const total = basePrice * parseInt(travelers) + 50;
 
-            // Store booking data
             const bookingData = {
                 destination,
                 checkin,

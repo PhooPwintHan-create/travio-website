@@ -1,6 +1,3 @@
-// ============================================================
-// Travio - Destinations Page JavaScript
-// ============================================================
 
 document.addEventListener('DOMContentLoaded', function() {
     const destinations = [

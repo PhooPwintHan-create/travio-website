@@ -1,9 +1,6 @@
-// ============================================================
-// Travio - Login Page JavaScript
-// ============================================================
 
+// Set up account switching, login, and registration workflows.
 document.addEventListener('DOMContentLoaded', function() {
-    // Toggle between login and register
     const showRegister = document.getElementById('showRegister');
     const showLogin = document.getElementById('showLogin');
     const loginContainer = document.getElementById('loginContainer');
@@ -25,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // ----- Login Form -----
+    // Validate credentials against the locally stored demo users.
     const loginForm = document.getElementById('loginForm');
     if (loginForm) {
         loginForm.addEventListener('submit', function(e) {
@@ -50,7 +47,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // ----- Register Form -----
+    // Create a new local account and start its session.
     const registerForm = document.getElementById('registerForm');
     if (registerForm) {
         registerForm.addEventListener('submit', function(e) {

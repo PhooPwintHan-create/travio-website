@@ -1,6 +1,3 @@
-// ============================================================
-// Travio - Packages Page JavaScript
-// ============================================================
 
 document.addEventListener('DOMContentLoaded', function() {
     const params = new URLSearchParams(window.location.search);

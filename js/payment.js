@@ -1,9 +1,7 @@
-// ============================================================
-// Travio - Payment Page JavaScript
-// ============================================================
 
 const FORMSPREE_PAYMENT_ENDPOINT = 'https://formspree.io/f/moeqdbze';
 
+// Load booking details, validate payment information, and create a ticket.
 document.addEventListener('DOMContentLoaded', function() {
     let generatedOtp = '';
 
@@ -26,6 +24,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    // Display the booking saved by the booking page.
     function loadBookingSummary() {
         const bookingData = JSON.parse(localStorage.getItem('Travio_booking') || '{}');
         const summaryEl = document.querySelector('.booking-summary');
@@ -60,6 +59,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    // Update the amount due when the customer switches payment plans.
     function updatePaymentPlan() {
         const bookingData = JSON.parse(localStorage.getItem('Travio_booking') || '{}');
         const total = Number(bookingData.total || 0);

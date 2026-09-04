@@ -1,7 +1,5 @@
-// ============================================================
-// Travio - Ticket Page JavaScript
-// ============================================================
 
+// Render the confirmed booking saved by the payment page.
 document.addEventListener('DOMContentLoaded', function() {
     const container = document.getElementById('ticketContainer');
     const ticketData = JSON.parse(localStorage.getItem('Travio_ticket') || '{}');
@@ -20,6 +18,7 @@ document.addEventListener('DOMContentLoaded', function() {
         return;
     }
 
+    // Keep displayed dates readable while handling missing values safely.
     const formatDate = (dateStr) => {
         if (!dateStr) return 'N/A';
         const date = new Date(dateStr);
