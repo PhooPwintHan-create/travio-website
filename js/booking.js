@@ -36,8 +36,13 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!checkinInput || !checkoutInput) return;
 
         const destination = destinationInput?.value || 'Bagan & Inle';
-        const checkinValue = checkinInput.value;
+        let checkinValue = checkinInput.value;
         if (!checkinValue) return;
+
+        if (checkinInput.min && checkinValue < checkinInput.min) {
+            checkinValue = checkinInput.min;
+            checkinInput.value = checkinValue;
+        }
 
         const durationDays = getDurationDays(destination);
         const checkinDate = new Date(`${checkinValue}T00:00:00`);
@@ -49,7 +54,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (checkinInput) {
         const today = new Date();
-        checkinInput.value = today.toISOString().split('T')[0];
+        checkinInput.min = formatDate(today);
+        checkinInput.value = formatDate(today);
         syncCheckoutDate();
     }
 
