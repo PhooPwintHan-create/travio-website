@@ -6,7 +6,7 @@
     <title>Travio · Booking</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Noto+Sans+Myanmar:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -48,7 +48,7 @@
     <section class="page-hero">
         <div class="container">
             <h1>Book your trip</h1>
-            <p>Fill in the details and let's go</p>
+            <p>ခရီးစဉ်သွားမည့်ရက် လိုက်မည့် လူဦးရေ နှင့် ထပ်ဆောင်းလိုချင်သည့် ဝန်ဆောင်မှုကိုရေးပြီး ခရီးစဉ်စတင်လိုက်ကြစို့</p>
         </div>
     </section>
 
@@ -57,18 +57,7 @@
         <form id="bookingForm">
             <div class="form-group">
                 <label for="destination">Destination</label>
-                <select id="destination" required>
-                    <option value="Yangon City">Yangon City</option>
-                    <option value="Golden Rock">Golden Rock</option>
-                    <option value="Mandalay City">Mandalay City</option>
-                    <option value="Inle Lake">Inle Lake</option>
-                    <option value="Bagan Temples">Bagan Temples</option>
-                    <option value="Mandalay Royal">Mandalay Royal</option>
-                    <option value="Ngapali Beach">Ngapali Beach</option>
-                    <option value="Mount Popa">Mount Popa</option>
-                    <option value="Bagan & Inle">Bagan & Inle</option>
-                    <option value="Yangon & Mandalay">Yangon & Mandalay</option>
-                </select>
+                <input type="text" id="destination" value="Yangon City" required readonly />
             </div>
             <div style="display:flex; gap:1rem;">
                 <div class="form-group" style="flex:1;">
@@ -103,13 +92,6 @@
             <div class="col">
                 <h4><i class="fas fa-compass"></i> Travio</h4>
                 <p>Explore Myanmar with authenticity and care.</p>
-            </div>
-            <div class="col">
-                <h4>Quick links</h4>
-                <a href="index.html">Home</a>
-                <a href="packages.html">Packages</a>
-                <a href="booking.html">Booking</a>
-                <a href="about.html">About</a>
             </div>
             <div class="col">
                 <h4>Contact</h4>

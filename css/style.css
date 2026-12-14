@@ -6,7 +6,7 @@
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
     background: #f8fafc;
     color: #0f172a;
     line-height: 1.6;
@@ -210,21 +210,31 @@ ul {
 .footer .container {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 2.5rem;
+    gap: 1.5rem 2.5rem;
+}
+.footer .col {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
 }
 .footer .col h4 {
     color: white;
-    margin-bottom: 0.8rem;
+    margin: 0;
     font-weight: 700;
 }
-.footer .col p {
+.footer .col p,
+.footer .col a {
     font-size: 0.9rem;
 }
+.footer .col p {
+    margin: 0;
+}
 .footer .col a {
-    display: block;
-    margin-bottom: 0.4rem;
-    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
     transition: color 0.2s;
 }
 .footer .col a:hover {
@@ -314,7 +324,7 @@ ul {
     padding: 0.6rem 1rem;
     border: 1px solid #e2e8f0;
     border-radius: 60px;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
     font-size: 0.95rem;
     background: white;
     outline: none;
@@ -680,7 +690,7 @@ ul {
     padding: 0.7rem 1.2rem;
     border: 1px solid #e2e8f0;
     border-radius: 60px;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
     font-size: 1rem;
     margin-bottom: 1rem;
     outline: none;
@@ -881,7 +891,7 @@ body {
 
 .payment-grid {
     display: grid;
-    grid-template-columns: 1.5fr 0.9fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     align-items: start;
 }
@@ -939,7 +949,7 @@ body {
     border-radius: 16px;
     background: white;
     color: #0f172a;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial, Helvetica, 'Noto Sans Myanmar', sans-serif;
     font-size: 1rem;
     outline: none;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -1194,6 +1204,7 @@ body {
     padding: 1.5rem;
     border-radius: 24px;
     box-shadow: 0 12px 30px rgba(15, 23, 42, 0.04);
+    margin-bottom: 2rem;
 }
 
 .booking-summary h3 {
@@ -1232,12 +1243,6 @@ body {
 .payment-summary .btn {
     border-radius: 16px;
     padding: 0.9rem 1.2rem;
-}
-
-@media (max-width: 992px) {
-    .payment-grid {
-        grid-template-columns: 1fr;
-    }
 }
 
 @media (max-width: 768px) {
@@ -1351,7 +1356,7 @@ body {
     padding: 0.7rem 1.2rem;
     border: 1px solid #e2e8f0;
     border-radius: 60px;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
     font-size: 1rem;
     outline: none;
 }
@@ -1391,7 +1396,7 @@ body {
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
     opacity: 0;
     transition: opacity 0.35s ease, transform 0.35s ease;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
     text-align: center;
     max-width: 90%;
 }
@@ -1424,8 +1429,7 @@ body {
 /* Responsive Layout */
 @media (max-width: 992px) {
     .about-grid,
-    .contact-grid,
-    .payment-grid {
+    .contact-grid {
         grid-template-columns: 1fr;
     }
     .ticket-details {

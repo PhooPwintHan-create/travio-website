@@ -59,7 +59,6 @@ document.addEventListener('DOMContentLoaded', function() {
         syncCheckoutDate();
     }
 
-    destinationInput?.addEventListener('change', syncCheckoutDate);
     checkinInput?.addEventListener('change', syncCheckoutDate);
 
     // Pre-fill the form when a package card or search widget links here.
@@ -70,30 +69,20 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (packageId) {
         const pkg = window.Travio?.packages?.find(p => p.id == packageId);
-        if (pkg) {
-            const select = document.getElementById('destination');
-            if (select) {
-                for (let option of select.options) {
-                    if (option.value === pkg.name) {
-                        option.selected = true;
-                        break;
-                    }
-                }
-            }
+        if (pkg && destinationInput) {
+            destinationInput.value = pkg.name;
         }
     }
 
-    if (location) {
-        const select = document.getElementById('destination');
-        if (select) {
-            for (let option of select.options) {
-                if (option.text.includes(location) || option.value.includes(location)) {
-                    option.selected = true;
-                    break;
-                }
-            }
+    if (location && destinationInput) {
+        const destination = Object.keys(packageDurationMap).find(name =>
+            name.toLowerCase().includes(location.toLowerCase())
+        );
+        if (destination) {
+            destinationInput.value = destination;
         }
     }
+    syncCheckoutDate();
 
     if (travelers) {
         const select = document.getElementById('travelers');
@@ -134,20 +123,20 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
 
-            const prices = {
+            const combinedPackagePrices = {
                 'Bagan & Inle': 1100000,
-                'Yangon City': 400000,
-                'Golden Rock': 450000,
-                'Yangon & Mandalay': 800000,
-                'Mandalay City': 400000,
-                'Inle Lake': 500000,
-                'Bagan Temples': 350000,
-                'Mandalay Royal': 300000,
-                'Ngapali Beach': 430000,
-                'Mount Popa': 270000
+                'Yangon & Mandalay': 800000
             };
-            const basePrice = prices[destination] || 890;
-            const total = basePrice * parseInt(travelers) + 50;
+            const packagePrice = window.Travio?.packages?.find(pkg => pkg.name === destination)?.price;
+            const basePrice = packagePrice ?? combinedPackagePrices[destination];
+            const travelerCount = Number(travelers);
+
+            if (!Number.isFinite(basePrice) || !Number.isInteger(travelerCount) || travelerCount <= 0) {
+                showToast('⚠️ The selected package price is unavailable. Please choose another package.', 'error');
+                return;
+            }
+
+            const total = basePrice * travelerCount;
 
             const bookingData = {
                 destination,

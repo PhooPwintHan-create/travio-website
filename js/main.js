@@ -198,11 +198,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     setupSearchWidget();
-
-    if (isLoggedIn()) {
-        const user = getCurrentUser();
-        showToast(`🌿 Welcome back, ${user?.name || 'Traveler'}!`, 'success');
-    }
 });
 
 window.Travio = {

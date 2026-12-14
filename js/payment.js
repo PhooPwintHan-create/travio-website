@@ -3,25 +3,14 @@ const FORMSPREE_PAYMENT_ENDPOINT = 'https://formspree.io/f/moeqdbze';
 
 // Load booking details, validate payment information, and create a ticket.
 document.addEventListener('DOMContentLoaded', function() {
+    const OTP_VALIDITY_MS = 90 * 1000;
     let generatedOtp = '';
+    let otpExpiresAt = 0;
+    let otpExpiryTimer = null;
+    let otpExpired = false;
 
     function money(value) {
         return `${Number(value || 0).toLocaleString('en-US')} MMK`;
-    }
-
-    function setCustomerDetails() {
-        const session = getSession ? getSession() : null;
-        const user = getCurrentUser ? getCurrentUser() : null;
-        const nameInput = document.getElementById('cardName');
-        const emailInput = document.getElementById('cardEmail');
-
-        if (nameInput && !nameInput.value && user?.name) {
-            nameInput.value = user.name;
-        }
-
-        if (emailInput && !emailInput.value && session?.email) {
-            emailInput.value = session.email;
-        }
     }
 
     // Display the booking saved by the booking page.
@@ -37,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const total = Number(bookingData.total || 0);
 
                 summaryEl.innerHTML = `
-                    <h3>Your booking</h3>
+                    <h3>ခရီးစဉ်နှင့် ကျသင့်ငွေကို စစ်ဆေးပြီးမှ ငွေပေးချေရန်</h3>
                     <div class="item"><span>Booking ID</span><span>${bookingId}</span></div>
                     <div class="item"><span>Package Name</span><span>${packageName}</span></div>
                     <div class="item"><span>Customer Name</span><span>${customerName}</span></div>
@@ -52,7 +41,7 @@ document.addEventListener('DOMContentLoaded', function() {
             } else {
                 summaryEl.innerHTML = `
                     <h3>No booking found</h3>
-                    <p style="color:#64748b; margin-top:0.5rem;">Please complete your booking first.</p>
+                    <p style="color:#64748b; margin-top:0.5rem;">Please complete  first.</p>
                     <a href="booking.html" class="btn btn-primary" style="margin-top:1rem;">Go to booking</a>
                 `;
             }
@@ -87,12 +76,41 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     loadBookingSummary();
-    setCustomerDetails();
     updatePaymentPlan();
 
     const paymentForm = document.getElementById('paymentForm');
     const sendOtpBtn = document.getElementById('sendOtpBtn');
     const otpStatus = document.getElementById('otpStatus');
+
+    function clearOtpExpiryTimer() {
+        if (otpExpiryTimer !== null) {
+            clearInterval(otpExpiryTimer);
+            otpExpiryTimer = null;
+        }
+    }
+
+    function expireOtp() {
+        clearOtpExpiryTimer();
+        generatedOtp = '';
+        otpExpiresAt = 0;
+        otpExpired = true;
+        if (otpStatus) {
+            otpStatus.className = 'otp-status error';
+            otpStatus.textContent = 'OTP expired. Please request a new code.';
+        }
+    }
+
+    function updateOtpCountdown(phone) {
+        const remainingMs = otpExpiresAt - Date.now();
+        if (remainingMs <= 0) {
+            expireOtp();
+            return;
+        }
+
+        const remainingSeconds = Math.ceil(remainingMs / 1000);
+        otpStatus.className = 'otp-status success';
+        otpStatus.textContent = `OTP sent to ${phone}. Use code: ${generatedOtp} (expires in ${remainingSeconds}s).`;
+    }
 
     document.querySelectorAll('input[name="paymentPlan"]').forEach(input => {
         input.addEventListener('change', updatePaymentPlan);
@@ -102,6 +120,23 @@ document.addEventListener('DOMContentLoaded', function() {
         sendOtpBtn.addEventListener('click', function() {
             const phoneInput = document.getElementById('cardNumber');
             const phoneValue = phoneInput?.value?.replace(/\s/g, '') || '';
+            const session = getSession ? getSession() : null;
+            const user = getCurrentUser ? getCurrentUser() : null;
+            const accountName = user?.name || session?.email?.split('@')[0] || '';
+            const bookingData = JSON.parse(localStorage.getItem('Travio_booking') || '{}');
+            const total = Number(bookingData.total || 0);
+            const selectedPlan = document.querySelector('input[name="paymentPlan"]:checked')?.value || 'full';
+            const amount = document.getElementById('expiry')?.value?.replace(/,/g, '') || '';
+            const dueNow = selectedPlan === 'half' ? Math.round(total / 2) : total;
+
+            if (!isLoggedIn() || !session?.email || !accountName ||
+                !bookingData.destination || !bookingData.checkin || !bookingData.checkout ||
+                !bookingData.travelers || total <= 0) {
+                otpStatus.className = 'otp-status error';
+                otpStatus.textContent = 'Log in and complete  before requesting an OTP.';
+                showToast('⚠️ Log in and complete  before requesting an OTP', 'warning');
+                return;
+            }
 
             if (!/^09\d{9,10}$/.test(phoneValue)) {
                 otpStatus.className = 'otp-status error';
@@ -110,9 +145,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
 
+            if (!/^\d+$/.test(amount) || Number(amount) !== dueNow) {
+                otpStatus.className = 'otp-status error';
+                otpStatus.textContent = `Enter the correct payment amount (${dueNow.toLocaleString()} MMK) before requesting an OTP.`;
+                showToast(`⚠️ Payment amount must be ${dueNow.toLocaleString()} MMK before requesting an OTP`, 'warning');
+                return;
+            }
+
+            clearOtpExpiryTimer();
+            otpExpired = false;
             generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
-            otpStatus.className = 'otp-status success';
-            otpStatus.textContent = `OTP sent to ${phoneInput.value}. Use code: ${generatedOtp}`;
+            otpExpiresAt = Date.now() + OTP_VALIDITY_MS;
+            updateOtpCountdown(phoneInput.value);
+            otpExpiryTimer = setInterval(() => updateOtpCountdown(phoneInput.value), 1000);
             showToast(`📲 OTP sent to ${phoneInput.value}`, 'success');
         });
     }
@@ -133,7 +178,10 @@ document.addEventListener('DOMContentLoaded', function() {
                     otpStatus.className = 'otp-status';
                     otpStatus.textContent = 'OTP not sent yet.';
                 }
+                clearOtpExpiryTimer();
                 generatedOtp = '';
+                otpExpiresAt = 0;
+                otpExpired = false;
             });
         }
 
@@ -162,14 +210,16 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
 
-            const cardName = document.getElementById('cardName')?.value?.trim();
-            const cardEmail = document.getElementById('cardEmail')?.value?.trim();
+            const session = getSession ? getSession() : null;
+            const user = getCurrentUser ? getCurrentUser() : null;
+            const cardName = user?.name || session?.email?.split('@')[0] || '';
+            const cardEmail = session?.email || '';
             const cardNumber = document.getElementById('cardNumber')?.value?.trim();
             const expiry = document.getElementById('expiry')?.value?.trim();
             const cvc = document.getElementById('cvc')?.value?.trim();
 
             if (!cardName || !cardEmail || !cardNumber || !expiry || !cvc) {
-                showToast('⚠️ Please fill in all payment details', 'warning');
+                showToast('⚠️ Please complete all required payment details', 'warning');
                 return;
             }
 
@@ -179,7 +229,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
 
+            if (generatedOtp && Date.now() >= otpExpiresAt) {
+                expireOtp();
+            }
+
             if (!generatedOtp) {
+                if (otpExpired) {
+                    showToast('⌛ OTP has expired. Please request a new code.', 'warning');
+                    return;
+                }
                 showToast('📨 Please send the OTP to your phone first', 'warning');
                 return;
             }
@@ -202,6 +260,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 showToast(`⚠️ Amount must be ${dueNow.toLocaleString()} MMK for the selected payment plan`, 'warning');
                 return;
             }
+
+            clearOtpExpiryTimer();
+            generatedOtp = '';
+            otpExpiresAt = 0;
+            otpExpired = false;
 
             const bookingData = JSON.parse(localStorage.getItem('Travio_booking') || '{}');
             const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.closest('.payment-option')?.querySelector('strong')?.textContent || 'KPay';
@@ -281,7 +344,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 submitButton.textContent = originalText;
             }
 
-            showToast('✅ Payment successful! Your booking is confirmed.', 'success');
+            showToast('✅ Payment successful!  is confirmed.', 'success');
         });
     }
 
