@@ -317,7 +317,6 @@ document.addEventListener('DOMContentLoaded', function() {
             formData.append('bookingData', JSON.stringify(bookingData));
 
             const submitButton = paymentForm.querySelector('button[type="submit"]');
-            const originalText = submitButton?.textContent || 'Pay now';
             if (submitButton) {
                 submitButton.disabled = true;
                 submitButton.textContent = 'Processing...';
@@ -326,6 +325,7 @@ document.addEventListener('DOMContentLoaded', function() {
             fetch(FORMSPREE_PAYMENT_ENDPOINT, {
                 method: 'POST',
                 body: formData,
+                keepalive: true,
                 headers: {
                     Accept: 'application/json'
                 }
@@ -333,18 +333,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 showToast('⚠️ Payment was saved locally, but the Formspree submission failed. Please contact support.', 'warning');
             });
 
-            const successCard = document.getElementById('paymentSuccessCard');
-            const transactionValue = document.getElementById('transactionIdValue');
-            if (successCard) successCard.classList.remove('hidden');
-            if (transactionValue) transactionValue.textContent = transactionId;
-            if (paymentForm) paymentForm.style.display = 'none';
-
-            if (submitButton) {
-                submitButton.disabled = false;
-                submitButton.textContent = originalText;
-            }
-
-            showToast('✅ Payment successful!  is confirmed.', 'success');
+            window.location.href = 'ticket.html';
         });
     }
 
